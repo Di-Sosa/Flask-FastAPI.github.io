@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe: APIs Python y Consumo desde Node.js</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <P>Nombre:Diego Sosa</P>
+    <p>CI:300887624</p>
+    <div class="container">
+        <header>
+            <h1>Materia: Inteligencia artificial</h1>
+            <h1>APIs en Flask/FastAPI y Consumo desde Node.js</h1>
+        </header>
+        
+        <aside class="table-of-contents">
+            <h2 class="toc-title">Índice del Informe</h2>
+            <ul class="toc-list">
+                <li><a href="#introduccion">1. Introducción</a></li>
+                <li><a href="#apis-rest">2. APIs REST: Conceptos Fundamentales</a></li>
+                <li><a href="#flask">3. Flask Framework</a></li>
+                <li><a href="#fastapi">4. FastAPI Framework</a></li>
+                <li><a href="#comparativa">5. Comparativa Flask vs FastAPI</a></li>
+                <li><a href="#consumo-nodejs">6. Consumo desde Node.js</a></li>
+                <li><a href="#arquitectura">7. Arquitectura de Integración</a></li>
+                <li><a href="#casos-uso">8. Casos de Uso</a></li>
+                <li><a href="#tendencias">9. Tendencias y Evolución</a></li>
+            </ul>
+        </aside>
+        
+        <main class="content">
+            <section id="introduccion">
+                <h2>1. Introducción</h2>
+                <p>En el desarrollo moderno de aplicaciones, la arquitectura de microservicios y la separación de responsabilidades entre frontend y backend han cobrado especial relevancia. Este informe analiza dos frameworks Python para creación de APIs (Flask y FastAPI) y su consumo desde aplicaciones Node.js.</p>
+                
+                <div class="concept-box">
+                    <p>La interoperabilidad entre diferentes tecnologías permite aprovechar las fortalezas específicas de cada ecosistema, creando sistemas más robustos y eficientes.</p>
+                </div>
+            </section>
+            
+            <section id="apis-rest">
+                <h2>2. APIs REST: Conceptos Fundamentales</h2>
+                <p>Las APIs REST (Representational State Transfer) constituyen el estándar actual para comunicación entre servicios web, basándose en principios arquitectónicos que garantizan escalabilidad y simplicidad.</p>
+                
+                <h3>Principios REST</h3>
+                <ul>
+                    <li><strong>Stateless:</strong> Cada petición contiene toda la información necesaria para su procesamiento.</li>
+                    <li><strong>Interfaz uniforme:</strong> Uso consistente de métodos HTTP y formatos de datos.</li>
+                    <li><strong>Resource-based:</strong> Los datos se representan como recursos identificables mediante URIs.</li>
+                </ul>
+                
+                <h3>Operaciones HTTP</h3>
+                <p>Los métodos HTTP definen las operaciones posibles sobre los recursos:</p>
+                <ul>
+                    <li><strong>GET:</strong> Recuperar representación de un recurso.</li>
+                    <li><strong>POST:</strong> Crear nuevos recursos.</li>
+                    <li><strong>PUT/PATCH:</strong> Actualizar recursos existentes.</li>
+                    <li><strong>DELETE:</strong> Eliminar recursos.</li>
+                </ul>
+            </section>
+            
+            <section id="flask">
+                <h2>3. Flask Framework</h2>
+                <p>Flask es un microframework web para Python caracterizado por su minimalismo y flexibilidad. Diseñado como herramienta de propósito general, proporciona lo esencial para aplicaciones web sin imponer estructuras rígidas.</p>
+                
+                <h3>Características Principales</h3>
+                <ul>
+                    <li>Arquitectura minimalista con dependencias reducidas.</li>
+                    <li>Sistema de routing mediante decoradores.</li>
+                    <li>Motor de plantillas Jinja2 integrado.</li>
+                    <li>Extensible mediante un ecosistema amplio de extensiones.</li>
+                </ul>
+                
+                <div class="concept-box">
+                    <p>Flask sigue el principio "micro" no porque sea pequeño, sino porque mantiene un núcleo simple pero extensible, permitiendo al desarrollador elegir las herramientas que necesita.</p>
+                </div>
+                
+                <h3>Ventajas</h3>
+                <ul>
+                    <li>Curva de aprendizaje suave para desarrolladores Python.</li>
+                    <li>Flexibilidad absoluta en la estructura del proyecto.</li>
+                    <li>Ideal para prototipado rápido y aplicaciones de complejidad media.</li>
+                </ul>
+            </section>
+            
+            <section id="fastapi">
+                <h2>4. FastAPI Framework</h2>
+                <p>FastAPI es un framework web moderno de alto rendimiento, diseñado específicamente para construir APIs con Python 3.7+. Se basa en tipos estándar de Python para ofrecer validación automática y documentación interactiva.</p>
+                
+                <h3>Pilares Fundamentales</h3>
+                <ul>
+                    <li><strong>Tipado estático:</strong> Uso de type hints para validación automática de datos.</li>
+                    <li><strong>Pydantic:</strong> Biblioteca para validación y serialización mediante modelos.</li>
+                    <li><strong>ASGI:</strong> Soporte nativo para operaciones asíncronas.</li>
+                    <li><strong>OpenAPI:</strong> Generación automática de documentación interactiva.</li>
+                </ul>
+                
+                <div class="concept-box">
+                    <p>FastAPI reduce significativamente el código repetitivo mediante inferencia de tipos, permitiendo a los desarrolladores centrarse en la lógica de negocio en lugar de la validación manual.</p>
+                </div>
+                
+                <h3>Ventajas</h3>
+                <ul>
+                    <li>Alto rendimiento comparable con Node.js y Go.</li>
+                    <li>Documentación automática e interactiva.</li>
+                    <li>Soporte nativo para operaciones asíncronas.</li>
+                    <li>Mejor experiencia de desarrollo con autocompletado inteligente.</li>
+                </ul>
+            </section>
+            
+            <section id="comparativa">
+                <h2>5. Comparativa Flask vs FastAPI</h2>
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Aspecto</th>
+                            <th>Flask</th>
+                            <th>FastAPI</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Rendimiento</td>
+                            <td>Moderado</td>
+                            <td>Alto (comparable a Node.js/Go)</td>
+                        </tr>
+                        <tr>
+                            <td>Validación de datos</td>
+                            <td>Manual o mediante extensiones</td>
+                            <td>Automática mediante type hints</td>
+                        </tr>
+                        <tr>
+                            <td>Documentación</td>
+                            <td>Manual o con extensiones</td>
+                            <td>Automática (OpenAPI/Swagger)</td>
+                        </tr>
+                        <tr>
+                            <td>Operaciones asíncronas</td>
+                            <td>No nativo, requiere extensiones</td>
+                            <td>Soporte nativo</td>
+                        </tr>
+                        <tr>
+                            <td>Curva de aprendizaje</td>
+                            <td>Baja</td>
+                            <td>Media</td>
+                        </tr>
+                        <tr>
+                            <td>Casos ideales</td>
+                            <td>APIs simples, prototipado rápido</td>
+                            <td>APIs complejas, alto rendimiento</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>Paradigmas de Desarrollo</h3>
+                <p><strong>Flask</strong> sigue un enfoque imperativo donde el desarrollador define explícitamente cada paso del proceso.</p>
+                <p><strong>FastAPI</strong> adopta un enfoque declarativo donde el framework infiere comportamiento a partir de los tipos definidos.</p>
+            </section>
+            
+            <section id="consumo-nodejs">
+                <h2>6. Consumo desde Node.js</h2>
+                <p>Node.js actúa como cliente de las APIs Python mediante librerías especializadas que manejan la comunicación HTTP y la transformación de datos.</p>
+                
+                <h3>Librerías Principales</h3>
+                <ul>
+                    <li><strong>Axios:</strong> Cliente HTTP basado en promesas, ampliamente adoptado.</li>
+                    <li><strong>Fetch API:</strong> Implementación nativa en Node.js (versiones recientes).</li>
+                    <li><strong>Node-fetch:</strong> Implementación ligera del estándar Fetch.</li>
+                </ul>
+                
+                <h3>Patrón de Comunicación</h3>
+                <div class="architecture-flow">
+                    <div class="component">
+                        <h4>Node.js Client</h4>
+                        <p>Configuración y serialización</p>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="component">
+                        <h4>HTTP Request</h4>
+                        <p>JSON sobre HTTP/HTTPS</p>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="component">
+                        <h4>Python API</h4>
+                        <p>Flask o FastAPI</p>
+                    </div>
+                </div>
+                
+                <h3>Consideraciones de Seguridad</h3>
+                <ul>
+                    <li>Validación de respuestas del servidor.</li>
+                    <li>Manejo seguro de tokens de autenticación.</li>
+                    <li>Protección contra inyección de datos.</li>
+                </ul>
+            </section>
+            
+            <section id="arquitectura">
+                <h2>7. Arquitectura de Integración</h2>
+                
+                <h3>Patrón Cliente-Servidor</h3>
+                <div class="concept-box">
+                    <p>La separación entre cliente (Node.js) y servidor (Python) permite especialización tecnológica y escalabilidad independiente.</p>
+                </div>
+                
+                <h3>Responsabilidades por Capa</h3>
+                
+                <h4>Capa Node.js (Cliente)</h4>
+                <ul>
+                    <li>Interfaz de usuario o servicio consumidor.</li>
+                    <li>Transformación de datos para presentación.</li>
+                    <li>Gestión de estado del cliente.</li>
+                </ul>
+                
+                <h4>Capa Python (API)</h4>
+                <ul>
+                    <li>Lógica de negocio y validaciones complejas.</li>
+                    <li>Acceso a datos y persistencia.</li>
+                    <li>Reglas de dominio y autorización.</li>
+                </ul>
+                
+                <h3>Ventajas de la Separación</h3>
+                <ul>
+                    <li><strong>Escalabilidad independiente:</strong> Frontend y backend pueden escalar por separado.</li>
+                    <li><strong>Tecnologías especializadas:</strong> Cada componente usa la tecnología más adecuada.</li>
+                    <li><strong>Mantenimiento separado:</strong> Equipos diferentes pueden trabajar en cada capa.</li>
+                </ul>
+            </section>
+            
+            <section id="casos-uso">
+                <h2>8. Casos de Uso</h2>
+                
+                <h3>Flask Recomendado Para</h3>
+                <ul>
+                    <li>Aplicaciones con renderizado server-side.</li>
+                    <li>APIs con requisitos simples de validación.</li>
+                    <li>Equipos que priorizan simplicidad sobre características avanzadas.</li>
+                    <li>Migraciones desde aplicaciones Flask existentes.</li>
+                </ul>
+                
+                <h3>FastAPI Recomendado Para</h3>
+                <ul>
+                    <li>APIs complejas con múltiples validaciones.</li>
+                    <li>Sistemas que requieren alta concurrencia.</li>
+                    <li>Proyectos nuevos que valoran documentación automática.</li>
+                    <li>Equipos que trabajan con tipos y async/await.</li>
+                </ul>
+                
+                <h3>Node.js como Cliente Para</h3>
+                <ul>
+                    <li>Aplicaciones web con React, Vue o Angular.</li>
+                    <li>Microservicios que consumen múltiples APIs.</li>
+                    <li>Scripts de automatización y procesamiento.</li>
+                    <li>Gateways de API y agregación de servicios.</li>
+                </ul>
+            </section>
+            
+            <section id="tendencias">
+                <h2>9. Tendencias y Evolución</h2>
+                
+                <h3>Cambios en el Ecosistema</h3>
+                <ul>
+                    <li>Transición de APIs síncronas a asíncronas.</li>
+                    <li>Mayor énfasis en validación y tipos.</li>
+                    <li>Documentación automática como estándar.</li>
+                    <li>Integración con contenedores y serverless.</li>
+                </ul>
+                
+                <h3>Adopción en la Industria</h3>
+                <p><strong>FastAPI</strong> está ganando adopción rápidamente por su enfoque moderno y alto rendimiento, especialmente en proyectos nuevos y aplicaciones que requieren operaciones asíncronas.</p>
+                <p><strong>Flask</strong> mantiene relevancia en proyectos legacy, aplicaciones simples y casos donde la flexibilidad es más importante que el rendimiento máximo.</p>
+                <p><strong>Node.js</strong> consolida su posición en el stack frontend y microservicios, siendo la opción preferida para aplicaciones en tiempo real y APIs gateway.</p>
+            </section>
+
+        </main>
+    </div>
+    
+    <script>
+        // Smooth scroll para los enlaces del índice
+        document.querySelectorAll('.toc-list a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 20,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Resaltar la sección actual en el índice
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.toc-list a');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSection}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
